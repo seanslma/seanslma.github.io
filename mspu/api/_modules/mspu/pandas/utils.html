@@ -135,13 +135,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../data.html">
-    data
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../pandas.html">
     pandas
   </a>
@@ -154,6 +147,44 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../datetime.html">
+    datetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../logging.html">
+    logging
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../cache.html">
+    cache
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../performance.html">
+    performance
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -249,13 +280,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../data.html">
-    data
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../pandas.html">
     pandas
   </a>
@@ -265,6 +289,34 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../polars.html">
     polars
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../datetime.html">
+    datetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../logging.html">
+    logging
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../cache.html">
+    cache
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../performance.html">
+    performance
   </a>
 </li>
 
@@ -362,15 +414,13 @@
                 <article class="bd-article">
                   
   <h1>Source code for mspu.pandas.utils</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
 
 
 <div class="viewcode-block" id="PdHt">
 <a class="viewcode-back" href="../../../api/mspu.pandas.PdHt.html#mspu.pandas.PdHt">[docs]</a>
-<span class="nd">@pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">extensions</span><span class="o">.</span><span class="n">register_dataframe_accessor</span><span class="p">(</span><span class="s1">&#39;ht&#39;</span><span class="p">)</span>
+<span class="nd">@pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">extensions</span><span class="o">.</span><span class="n">register_dataframe_accessor</span><span class="p">(</span><span class="s1">'ht'</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">PdHt</span><span class="p">:</span>
 <div class="viewcode-block" id="PdHt.__init__">
 <a class="viewcode-back" href="../../../api/mspu.pandas.PdHt.html#mspu.pandas.PdHt.__init__">[docs]</a>
@@ -389,7 +439,7 @@
         <span class="n">r</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">t</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Pandas head and tail in one command `ht`, with optional rounding.</span>
 
 <span class="sd">        Parameters</span>
@@ -419,16 +469,16 @@
 <span class="sd">        &gt;&gt;&gt; import pandas as pd</span>
 <span class="sd">        &gt;&gt;&gt; import mspu.pandas # register `PdHt` as pandas DataFame accessor `ht`</span>
 <span class="sd">        &gt;&gt;&gt; df = pd.DataFrame({</span>
-<span class="sd">        ...     &#39;foo&#39;: [1.12345, 2.98765, 3.14159],</span>
-<span class="sd">        ...     &#39;bar&#39;: [7, 8, 9],</span>
-<span class="sd">        ...     &#39;ham&#39;: [&#39;x&#39;, &#39;y&#39;, &#39;z&#39;],</span>
+<span class="sd">        ...     'foo': [1.12345, 2.98765, 3.14159],</span>
+<span class="sd">        ...     'bar': [7, 8, 9],</span>
+<span class="sd">        ...     'ham': ['x', 'y', 'z'],</span>
 <span class="sd">        ... })</span>
 <span class="sd">        &gt;&gt;&gt; df.ht(n=1, c=2, r=2)</span>
 <span class="sd">        shape: (3, 3)</span>
 <span class="sd">            foo  ...  ham</span>
 <span class="sd">        0  1.12  ...    x</span>
 <span class="sd">        2  3.14  ...    z</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Columns to show</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">c</span> <span class="o">=</span> <span class="kc">None</span>
@@ -445,7 +495,7 @@
 
         <span class="c1"># Round float columns</span>
         <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">r</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">float_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">&#39;float&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+            <span class="n">float_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">'float'</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
             <span class="n">df</span><span class="p">[</span><span class="n">float_cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">float_cols</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">t</span><span class="p">:</span>
@@ -455,23 +505,23 @@
             <span class="n">n</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">option_context</span><span class="p">(</span>
-            <span class="s1">&#39;display.show_dimensions&#39;</span><span class="p">,</span>
+            <span class="s1">'display.show_dimensions'</span><span class="p">,</span>
             <span class="kc">False</span><span class="p">,</span>
-            <span class="s1">&#39;display.width&#39;</span><span class="p">,</span>
+            <span class="s1">'display.width'</span><span class="p">,</span>
             <span class="n">w</span><span class="p">,</span>
-            <span class="s1">&#39;display.max_rows&#39;</span><span class="p">,</span>
+            <span class="s1">'display.max_rows'</span><span class="p">,</span>
             <span class="n">n</span><span class="p">,</span>
-            <span class="s1">&#39;display.max_columns&#39;</span><span class="p">,</span>
+            <span class="s1">'display.max_columns'</span><span class="p">,</span>
             <span class="n">c</span><span class="p">,</span>
-            <span class="s1">&#39;display.max_colwidth&#39;</span><span class="p">,</span>
+            <span class="s1">'display.max_colwidth'</span><span class="p">,</span>
             <span class="n">cw</span><span class="p">,</span>
         <span class="p">):</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">t</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;shape: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'shape: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">nr</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="o">.</span><span class="n">shape</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;shape: (</span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">nr</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'shape: (</span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">nr</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">T</span><span class="p">)</span></div>
 </div>
 
@@ -483,7 +533,7 @@
     <span class="n">col_types</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
     <span class="n">ind_types</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create an empty df with specified index and column types.</span>
 
 <span class="sd">    Parameters</span>
@@ -497,7 +547,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    pd.DataFrame</span>
 <span class="sd">        An empty DataFrame with the specified index and column types.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">ind_types</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">ind_types</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
@@ -522,10 +572,10 @@
     <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">min_val</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">max_val</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">inclusive</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="s1">&#39;neither&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;both&#39;</span><span class="p">,</span>
+    <span class="n">inclusive</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">'both'</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">,</span> <span class="s1">'neither'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'both'</span><span class="p">,</span>
     <span class="n">drop_range_cols</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Explodes a DataFrame with integer ranges into individual rows.</span>
 
 <span class="sd">    Index is ignored, and a new index is created.</span>
@@ -546,9 +596,9 @@
 <span class="sd">        The minimum value to limit the start of the range. If None, no limit is applied.</span>
 <span class="sd">    max_val : int, optional</span>
 <span class="sd">        The maximum value to limit the end of the range. If None, no limit is applied.</span>
-<span class="sd">    inclusive : {&#39;both&#39;, &#39;left&#39;, &#39;right&#39;, &#39;neither&#39;}, optional</span>
+<span class="sd">    inclusive : {'both', 'left', 'right', 'neither'}, optional</span>
 <span class="sd">        Specifies whether to include the start and/or end values in the exploded range.</span>
-<span class="sd">        Default is &#39;both&#39;.</span>
+<span class="sd">        Default is 'both'.</span>
 <span class="sd">    drop_range_cols : bool, optional</span>
 <span class="sd">        Whether to drop the start_col and end_col from the resulting DataFrame.</span>
 <span class="sd">        Default is True.</span>
@@ -563,16 +613,16 @@
 <span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
 <span class="sd">    &gt;&gt;&gt; from mspu.pandas import explode_int_range</span>
 <span class="sd">    &gt;&gt;&gt; df = pd.DataFrame({</span>
-<span class="sd">    ...     &#39;project&#39;: [&#39;a&#39;, &#39;b&#39;],</span>
-<span class="sd">    ...     &#39;start_year&#39;: [2024, 2026],</span>
-<span class="sd">    ...     &#39;end_year&#39;: [2025, 2029],</span>
+<span class="sd">    ...     'project': ['a', 'b'],</span>
+<span class="sd">    ...     'start_year': [2024, 2026],</span>
+<span class="sd">    ...     'end_year': [2025, 2029],</span>
 <span class="sd">    ... })</span>
 <span class="sd">    &gt;&gt;&gt; d1 = explode_int_range(</span>
 <span class="sd">    ...     df=df,</span>
-<span class="sd">    ...     start_col=&#39;start_year&#39;,</span>
-<span class="sd">    ...     end_col=&#39;end_year&#39;,</span>
-<span class="sd">    ...     col=&#39;year&#39;,</span>
-<span class="sd">    ...     inclusive=&#39;left&#39;,</span>
+<span class="sd">    ...     start_col='start_year',</span>
+<span class="sd">    ...     end_col='end_year',</span>
+<span class="sd">    ...     col='year',</span>
+<span class="sd">    ...     inclusive='left',</span>
 <span class="sd">    ...     max_val=2028,</span>
 <span class="sd">    ... )</span>
 <span class="sd">    &gt;&gt;&gt; d1.ht(-1)</span>
@@ -581,12 +631,12 @@
 <span class="sd">    0       a  2024</span>
 <span class="sd">    1       b  2026</span>
 <span class="sd">    1       b  2027</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
         <span class="n">dt</span> <span class="o">=</span> <span class="n">create_empty_df</span><span class="p">(</span>
             <span class="p">{</span>
-                <span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="s1">&#39;int&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;v&#39;</span><span class="p">:</span> <span class="s1">&#39;int&#39;</span><span class="p">,</span>
+                <span class="s1">'i'</span><span class="p">:</span> <span class="s1">'int'</span><span class="p">,</span>
+                <span class="s1">'v'</span><span class="p">:</span> <span class="s1">'int'</span><span class="p">,</span>
             <span class="p">}</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
@@ -604,20 +654,20 @@
         <span class="c1"># handle inclusive parameter</span>
         <span class="n">start_offset</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="n">end_offset</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">if</span> <span class="n">inclusive</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="s1">&#39;both&#39;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">inclusive</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'left'</span><span class="p">,</span> <span class="s1">'both'</span><span class="p">]:</span>
             <span class="n">start_offset</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">if</span> <span class="n">inclusive</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="s1">&#39;both&#39;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">inclusive</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'right'</span><span class="p">,</span> <span class="s1">'both'</span><span class="p">]:</span>
             <span class="n">end_offset</span> <span class="o">=</span> <span class="mi">1</span>
 
         <span class="n">dt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-                    <span class="p">{</span><span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span> <span class="s1">&#39;v&#39;</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">start_offset</span><span class="p">,</span> <span class="n">end</span> <span class="o">+</span> <span class="n">end_offset</span><span class="p">,</span> <span class="n">step</span><span class="p">)}</span>
+                    <span class="p">{</span><span class="s1">'i'</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span> <span class="s1">'v'</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">start_offset</span><span class="p">,</span> <span class="n">end</span> <span class="o">+</span> <span class="n">end_offset</span><span class="p">,</span> <span class="n">step</span><span class="p">)}</span>
                 <span class="p">)</span>
                 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">start_col</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="n">end_col</span><span class="p">]))</span>
             <span class="p">]</span>
         <span class="p">)</span>
-    <span class="n">dt</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'i'</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="c1"># drop start_col and end_col</span>
     <span class="k">if</span> <span class="n">drop_range_cols</span><span class="p">:</span>
@@ -628,29 +678,15 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">remove_cols_utc</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Converts datetime columns in UTC to timezone-naive (tz=None).</span>
-
-<span class="sd">    Only columns whose timezone offset is exactly UTC are converted, so</span>
-<span class="sd">    columns with fixed offsets like ``+02:00`` are left untouched.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;datetimetz&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">tz</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz</span>
-        <span class="k">if</span> <span class="n">tz</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tz</span><span class="o">.</span><span class="n">utcoffset</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">df</span>
-
-
 <div class="viewcode-block" id="df_diffs">
 <a class="viewcode-back" href="../../../api/mspu.pandas.df_diffs.html#mspu.pandas.df_diffs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">df_diffs</span><span class="p">(</span>
     <span class="n">df1</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">df2</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
-    <span class="n">left_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;_df1&#39;</span><span class="p">,</span>
-    <span class="n">right_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;_df2&#39;</span><span class="p">,</span>
+    <span class="n">left_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'_df1'</span><span class="p">,</span>
+    <span class="n">right_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'_df2'</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get rows in two dfs that are different to each other.</span>
 
 <span class="sd">    Comparison is based on df MultiIndex.</span>
@@ -677,11 +713,11 @@
 <span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
 <span class="sd">    &gt;&gt;&gt; from mspu.pandas import df_diffs</span>
 <span class="sd">    &gt;&gt;&gt; df1 = pd.DataFrame({</span>
-<span class="sd">    ...     &#39;fruit&#39;: [&#39;apple&#39;, &#39;banana&#39;, &#39;apple&#39;],</span>
-<span class="sd">    ...     &#39;id&#39;: [1, 2, 4],</span>
-<span class="sd">    ...     &#39;store&#39;: [&#39;us&#39;, &#39;uk&#39;, &#39;cn&#39;],</span>
-<span class="sd">    ...     &#39;price&#39;: [4, 3.1, 2.5],</span>
-<span class="sd">    ... }).set_index([&#39;fruit&#39;, &#39;id&#39;])</span>
+<span class="sd">    ...     'fruit': ['apple', 'banana', 'apple'],</span>
+<span class="sd">    ...     'id': [1, 2, 4],</span>
+<span class="sd">    ...     'store': ['us', 'uk', 'cn'],</span>
+<span class="sd">    ...     'price': [4, 3.1, 2.5],</span>
+<span class="sd">    ... }).set_index(['fruit', 'id'])</span>
 <span class="sd">    &gt;&gt;&gt; print(df1)</span>
 <span class="sd">            store  price</span>
 <span class="sd">    fruit  id</span>
@@ -689,11 +725,11 @@
 <span class="sd">    banana 2     uk    3.1</span>
 <span class="sd">    apple  4     cn    2.5</span>
 <span class="sd">    &gt;&gt;&gt; df2 = pd.DataFrame({</span>
-<span class="sd">    ...     &#39;fruit&#39;: [&#39;apple&#39;, &#39;banana&#39;, &#39;apple&#39;],</span>
-<span class="sd">    ...     &#39;id&#39;: [1, 3, 4],</span>
-<span class="sd">    ...     &#39;store&#39;: [&#39;us&#39;, &#39;uk&#39;, &#39;cn&#39;],</span>
-<span class="sd">    ...     &#39;price&#39;: [4, 3.2, 2.5],</span>
-<span class="sd">    ... }).set_index([&#39;fruit&#39;, &#39;id&#39;])</span>
+<span class="sd">    ...     'fruit': ['apple', 'banana', 'apple'],</span>
+<span class="sd">    ...     'id': [1, 3, 4],</span>
+<span class="sd">    ...     'store': ['us', 'uk', 'cn'],</span>
+<span class="sd">    ...     'price': [4, 3.2, 2.5],</span>
+<span class="sd">    ... }).set_index(['fruit', 'id'])</span>
 <span class="sd">    &gt;&gt;&gt; print(df2)</span>
 <span class="sd">            store  price</span>
 <span class="sd">    fruit  id</span>
@@ -706,12 +742,12 @@
 <span class="sd">    fruit  id</span>
 <span class="sd">    banana 2         uk        3.1       NaN        NaN</span>
 <span class="sd">           3        NaN        NaN        uk        3.2</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Perform an outer join</span>
     <span class="n">df_joined</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
         <span class="n">df1</span><span class="p">,</span>
         <span class="n">df2</span><span class="p">,</span>
-        <span class="n">how</span><span class="o">=</span><span class="s1">&#39;outer&#39;</span><span class="p">,</span>
+        <span class="n">how</span><span class="o">=</span><span class="s1">'outer'</span><span class="p">,</span>
         <span class="n">left_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="n">left_suffix</span><span class="p">,</span> <span class="n">right_suffix</span><span class="p">),</span>
@@ -719,10 +755,10 @@
 
     <span class="c1"># Compare the columns to find differences</span>
     <span class="n">d1_joined</span> <span class="o">=</span> <span class="n">df_joined</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">like</span><span class="o">=</span><span class="n">left_suffix</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-        <span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="p">)</span>
     <span class="n">d2_joined</span> <span class="o">=</span> <span class="n">df_joined</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">like</span><span class="o">=</span><span class="n">right_suffix</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-        <span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="p">)</span>
 
     <span class="c1"># Compare two dfs with `ne`, col names must be the same</span>
@@ -732,25 +768,25 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="c1"># Create two example DataFrames with string columns</span>
     <span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s1">&#39;fruit&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;apple&#39;</span><span class="p">,</span> <span class="s1">&#39;banana&#39;</span><span class="p">,</span> <span class="s1">&#39;apple&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
-            <span class="s1">&#39;store&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;us&#39;</span><span class="p">,</span> <span class="s1">&#39;uk&#39;</span><span class="p">,</span> <span class="s1">&#39;cn&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span>
+            <span class="s1">'fruit'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">],</span>
+            <span class="s1">'id'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+            <span class="s1">'store'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'us'</span><span class="p">,</span> <span class="s1">'uk'</span><span class="p">,</span> <span class="s1">'cn'</span><span class="p">],</span>
+            <span class="s1">'price'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span>
         <span class="p">}</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s1">&#39;fruit&#39;</span><span class="p">,</span> <span class="s1">&#39;id&#39;</span><span class="p">])</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s1">'fruit'</span><span class="p">,</span> <span class="s1">'id'</span><span class="p">])</span>
 
     <span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s1">&#39;fruit&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;apple&#39;</span><span class="p">,</span> <span class="s1">&#39;banana&#39;</span><span class="p">,</span> <span class="s1">&#39;apple&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
-            <span class="s1">&#39;store&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;us&#39;</span><span class="p">,</span> <span class="s1">&#39;uk&#39;</span><span class="p">,</span> <span class="s1">&#39;cn&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span>
+            <span class="s1">'fruit'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'apple'</span><span class="p">],</span>
+            <span class="s1">'id'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+            <span class="s1">'store'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'us'</span><span class="p">,</span> <span class="s1">'uk'</span><span class="p">,</span> <span class="s1">'cn'</span><span class="p">],</span>
+            <span class="s1">'price'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span>
         <span class="p">}</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s1">&#39;fruit&#39;</span><span class="p">,</span> <span class="s1">&#39;id&#39;</span><span class="p">])</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s1">'fruit'</span><span class="p">,</span> <span class="s1">'id'</span><span class="p">])</span>
 
     <span class="n">df</span> <span class="o">=</span> <span class="n">df_diffs</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">)</span>
 

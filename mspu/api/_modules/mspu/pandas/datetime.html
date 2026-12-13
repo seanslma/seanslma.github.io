@@ -135,13 +135,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../data.html">
-    data
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../pandas.html">
     pandas
   </a>
@@ -154,6 +147,44 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../datetime.html">
+    datetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../logging.html">
+    logging
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../cache.html">
+    cache
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../performance.html">
+    performance
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -249,13 +280,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../data.html">
-    data
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../pandas.html">
     pandas
   </a>
@@ -265,6 +289,34 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../polars.html">
     polars
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../datetime.html">
+    datetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../logging.html">
+    logging
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../cache.html">
+    cache
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../performance.html">
+    performance
   </a>
 </li>
 
@@ -364,6 +416,24 @@
   <h1>Source code for mspu.pandas.datetime</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+
+
+<div class="viewcode-block" id="remove_cols_utc">
+<a class="viewcode-back" href="../../../api/mspu.pandas.remove_cols_utc.html#mspu.pandas.remove_cols_utc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_cols_utc</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Converts datetime columns in UTC to timezone-naive (tz=None).</span>
+
+<span class="sd">    Only columns whose timezone offset is exactly UTC are converted, so</span>
+<span class="sd">    columns with fixed offsets like ``+02:00`` are left untouched.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">'datetimetz'</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">tz</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz</span>
+        <span class="k">if</span> <span class="n">tz</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tz</span><span class="o">.</span><span class="n">utcoffset</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
 
 
 <div class="viewcode-block" id="explode_date_range">
@@ -372,19 +442,19 @@
     <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">start_date_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">end_date_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">date_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;ts&#39;</span><span class="p">,</span>
-    <span class="n">freq</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;30min&#39;</span><span class="p">,</span>
+    <span class="n">date_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'ts'</span><span class="p">,</span>
+    <span class="n">freq</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'30min'</span><span class="p">,</span>
     <span class="n">start_date_offset</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DateOffset</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">end_date_offset</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DateOffset</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">start_date_roll</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;backward&#39;</span><span class="p">,</span> <span class="s1">&#39;forward&#39;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">end_date_roll</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;backward&#39;</span><span class="p">,</span> <span class="s1">&#39;forward&#39;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">start_date_roll</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">'backward'</span><span class="p">,</span> <span class="s1">'forward'</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">end_date_roll</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">'backward'</span><span class="p">,</span> <span class="s1">'forward'</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">min_date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">max_date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">inclusive</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="s1">&#39;neither&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;both&#39;</span><span class="p">,</span>
+    <span class="n">inclusive</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s1">'both'</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">,</span> <span class="s1">'neither'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'both'</span><span class="p">,</span>
     <span class="n">drop_index</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">drop_date_cols</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Explode DataFrame start/end date columns to date column.</span>
 
 <span class="sd">    Parameters</span>
@@ -429,10 +499,10 @@
 <span class="sd">    Simple usage.</span>
 
 <span class="sd">    &gt;&gt;&gt; df = pd.DataFrame({</span>
-<span class="sd">    ...     &#39;start_date&#39;: [&#39;2023-01-01&#39;, &#39;2023-01-02&#39;],</span>
-<span class="sd">    ...     &#39;end_date&#39;: [&#39;2023-01-01 01:00&#39;, &#39;2023-01-02 02:00&#39;],</span>
+<span class="sd">    ...     'start_date': ['2023-01-01', '2023-01-02'],</span>
+<span class="sd">    ...     'end_date': ['2023-01-01 01:00', '2023-01-02 02:00'],</span>
 <span class="sd">    ... })</span>
-<span class="sd">    &gt;&gt;&gt; df_exploded = explode_date_range(df, &#39;start_date&#39;, &#39;end_date&#39;, freq=&#39;1h&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; df_exploded = explode_date_range(df, 'start_date', 'end_date', freq='1h')</span>
 <span class="sd">    &gt;&gt;&gt; print(df_exploded)</span>
 <span class="sd">                       ts</span>
 <span class="sd">    0 2023-01-01 00:00:00</span>
@@ -444,14 +514,14 @@
 <span class="sd">    With offset for start and end date.</span>
 
 <span class="sd">    &gt;&gt;&gt; df = pd.DataFrame({</span>
-<span class="sd">    ...     &#39;start_date&#39;: [&#39;2023-01-01&#39;, &#39;2023-01-02&#39;],</span>
-<span class="sd">    ...     &#39;end_date&#39;: [&#39;2023-01-01 01:00:00&#39;, &#39;2023-01-02 02:00:00&#39;],</span>
+<span class="sd">    ...     'start_date': ['2023-01-01', '2023-01-02'],</span>
+<span class="sd">    ...     'end_date': ['2023-01-01 01:00:00', '2023-01-02 02:00:00'],</span>
 <span class="sd">    ... })</span>
 <span class="sd">    &gt;&gt;&gt; df_exploded = explode_date_range(</span>
 <span class="sd">    ...     df=df,</span>
-<span class="sd">    ...     start_date_col=&#39;start_date&#39;,</span>
-<span class="sd">    ...     end_date_col=&#39;end_date&#39;,</span>
-<span class="sd">    ...     freq=&#39;1h&#39;,</span>
+<span class="sd">    ...     start_date_col='start_date',</span>
+<span class="sd">    ...     end_date_col='end_date',</span>
+<span class="sd">    ...     freq='1h',</span>
 <span class="sd">    ...     start_date_offset=pd.DateOffset(hours=1),</span>
 <span class="sd">    ...     end_date_offset=pd.DateOffset(hours=-1),</span>
 <span class="sd">    ... )</span>
@@ -462,27 +532,27 @@
 <span class="sd">    With rolling start and end date to the nearest frequency (hour).</span>
 
 <span class="sd">    &gt;&gt;&gt; df = pd.DataFrame({</span>
-<span class="sd">    ...     &#39;start_date&#39;: [&#39;2023-01-01 00:30&#39;, &#39;2023-01-02 00:30&#39;],</span>
-<span class="sd">    ...     &#39;end_date&#39;: [&#39;2023-01-01 01:30&#39;, &#39;2023-01-02 02:30&#39;],</span>
+<span class="sd">    ...     'start_date': ['2023-01-01 00:30', '2023-01-02 00:30'],</span>
+<span class="sd">    ...     'end_date': ['2023-01-01 01:30', '2023-01-02 02:30'],</span>
 <span class="sd">    ... })</span>
 <span class="sd">    &gt;&gt;&gt; df_exploded = explode_date_range(</span>
 <span class="sd">    ...     df=df,</span>
-<span class="sd">    ...     start_date_col=&#39;start_date&#39;,</span>
-<span class="sd">    ...     end_date_col=&#39;end_date&#39;,</span>
-<span class="sd">    ...     freq=&#39;1h&#39;,</span>
-<span class="sd">    ...     start_date_roll=&#39;forward&#39;,</span>
-<span class="sd">    ...     end_date_roll=&#39;backward&#39;,</span>
+<span class="sd">    ...     start_date_col='start_date',</span>
+<span class="sd">    ...     end_date_col='end_date',</span>
+<span class="sd">    ...     freq='1h',</span>
+<span class="sd">    ...     start_date_roll='forward',</span>
+<span class="sd">    ...     end_date_roll='backward',</span>
 <span class="sd">    ... )</span>
 <span class="sd">    &gt;&gt;&gt; print(df_exploded)</span>
 <span class="sd">                       ts</span>
 <span class="sd">    0 2023-01-01 01:00:00</span>
 <span class="sd">    1 2023-01-02 01:00:00</span>
 <span class="sd">    2 2023-01-02 02:00:00</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">drop_index</span><span class="p">:</span>
         <span class="n">levels_old</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">names</span><span class="p">)</span>
         <span class="n">index_names</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="sa">f</span><span class="s1">&#39;_idx</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">levels_old</span><span class="p">)</span>
+            <span class="sa">f</span><span class="s1">'_idx</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">levels_old</span><span class="p">)</span>
         <span class="p">]</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="n">index_names</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">start_date_col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="n">end_date_col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
@@ -520,11 +590,11 @@
         <span class="n">dt</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;int&#39;</span><span class="p">),</span>
-                    <span class="n">date_col</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;datetime64[us]&#39;</span><span class="p">),</span>
+                    <span class="s1">'i'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s1">'int'</span><span class="p">),</span>
+                    <span class="n">date_col</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s1">'datetime64[us]'</span><span class="p">),</span>
                 <span class="p">}</span>
             <span class="p">)</span>
-            <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'i'</span><span class="p">)</span>
             <span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
@@ -534,8 +604,8 @@
 
         <span class="c1"># roll start date</span>
         <span class="k">if</span> <span class="n">start_date_roll</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">roll_freq</span> <span class="o">=</span> <span class="n">freq</span> <span class="k">if</span> <span class="n">freq</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">&#39;S&#39;</span> <span class="k">else</span> <span class="n">freq</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="n">extra_period</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">start_date_roll</span> <span class="o">==</span> <span class="s1">&#39;backward&#39;</span> <span class="k">else</span> <span class="mi">1</span>
+            <span class="n">roll_freq</span> <span class="o">=</span> <span class="n">freq</span> <span class="k">if</span> <span class="n">freq</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'S'</span> <span class="k">else</span> <span class="n">freq</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">extra_period</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">start_date_roll</span> <span class="o">==</span> <span class="s1">'backward'</span> <span class="k">else</span> <span class="mi">1</span>
             <span class="n">df</span><span class="p">[</span><span class="n">start_date_col</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">df</span><span class="p">[</span><span class="n">start_date_col</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="n">roll_freq</span><span class="p">)</span> <span class="o">+</span> <span class="n">extra_period</span>
             <span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">start_time</span>
@@ -555,8 +625,8 @@
 
         <span class="c1"># roll end date</span>
         <span class="k">if</span> <span class="n">end_date_roll</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">roll_freq</span> <span class="o">=</span> <span class="n">freq</span> <span class="k">if</span> <span class="n">freq</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">&#39;S&#39;</span> <span class="k">else</span> <span class="n">freq</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="n">extra_period</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">end_date_roll</span> <span class="o">==</span> <span class="s1">&#39;backward&#39;</span> <span class="k">else</span> <span class="mi">1</span>
+            <span class="n">roll_freq</span> <span class="o">=</span> <span class="n">freq</span> <span class="k">if</span> <span class="n">freq</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'S'</span> <span class="k">else</span> <span class="n">freq</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">extra_period</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">end_date_roll</span> <span class="o">==</span> <span class="s1">'backward'</span> <span class="k">else</span> <span class="mi">1</span>
             <span class="n">df</span><span class="p">[</span><span class="n">end_date_col</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">df</span><span class="p">[</span><span class="n">end_date_col</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="n">roll_freq</span><span class="p">)</span> <span class="o">+</span> <span class="n">extra_period</span>
             <span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">start_time</span>
@@ -571,29 +641,29 @@
             <span class="p">)</span>
 
         <span class="c1"># FIXME: special regarding pandas version</span>
-        <span class="n">pd_version</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[:</span><span class="mi">3</span><span class="p">])</span>
+        <span class="n">pd_version</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[:</span><span class="mi">3</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">pd_version</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
-            <span class="n">inclusive_par</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;inclusive&#39;</span><span class="p">:</span> <span class="n">inclusive</span><span class="p">}</span>
+            <span class="n">inclusive_par</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'inclusive'</span><span class="p">:</span> <span class="n">inclusive</span><span class="p">}</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">inclusive</span> <span class="o">==</span> <span class="s1">&#39;neither&#39;</span><span class="p">:</span>
-                <span class="n">inclusive</span> <span class="o">=</span> <span class="s1">&#39;right&#39;</span>
+            <span class="k">if</span> <span class="n">inclusive</span> <span class="o">==</span> <span class="s1">'neither'</span><span class="p">:</span>
+                <span class="n">inclusive</span> <span class="o">=</span> <span class="s1">'right'</span>
                 <span class="n">df</span><span class="p">[</span><span class="n">end_date_col</span><span class="p">]</span> <span class="o">-=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DateOffset</span><span class="p">(</span><span class="n">microseconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">inclusive_par</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;closed&#39;</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">inclusive</span> <span class="o">==</span> <span class="s1">&#39;both&#39;</span> <span class="k">else</span> <span class="n">inclusive</span><span class="p">}</span>
+            <span class="n">inclusive_par</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'closed'</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">inclusive</span> <span class="o">==</span> <span class="s1">'both'</span> <span class="k">else</span> <span class="n">inclusive</span><span class="p">}</span>
 
-        <span class="c1"># if inclusive = &#39;left&#39; we expect date_end is exclusive</span>
+        <span class="c1"># if inclusive = 'left' we expect date_end is exclusive</span>
         <span class="c1">#   so records with start_date == end_date should be excluded</span>
         <span class="c1"># also reset index to ensure index start from 0 and is consecutive</span>
-        <span class="k">if</span> <span class="n">inclusive</span> <span class="o">==</span> <span class="s1">&#39;left&#39;</span><span class="p">:</span>
-            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">start_date_col</span><span class="si">}</span><span class="s1"> &lt; </span><span class="si">{</span><span class="n">end_date_col</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">inclusive</span> <span class="o">==</span> <span class="s1">'left'</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">start_date_col</span><span class="si">}</span><span class="s1"> &lt; </span><span class="si">{</span><span class="n">end_date_col</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">start_date_col</span><span class="si">}</span><span class="s1"> &lt;= </span><span class="si">{</span><span class="n">end_date_col</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">start_date_col</span><span class="si">}</span><span class="s1"> &lt;= </span><span class="si">{</span><span class="n">end_date_col</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="n">dt</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
                 <span class="p">[</span>
                     <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
                         <span class="p">{</span>
-                            <span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span>
+                            <span class="s1">'i'</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span>
                             <span class="n">date_col</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span>
                                 <span class="n">start</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">e</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">freq</span><span class="p">,</span> <span class="o">**</span><span class="n">inclusive_par</span>
                             <span class="p">),</span>
@@ -604,7 +674,7 @@
                     <span class="p">)</span>
                 <span class="p">]</span>
             <span class="p">)</span>
-            <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'i'</span><span class="p">)</span>
             <span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="p">)</span>
 

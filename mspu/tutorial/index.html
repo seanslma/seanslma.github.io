@@ -561,9 +561,9 @@
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">mspu.pandas</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-  <span class="s1">&#39;foo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.12345</span><span class="p">,</span> <span class="mf">2.98765</span><span class="p">,</span> <span class="mf">3.14159</span><span class="p">],</span>
-  <span class="s1">&#39;bar&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
-  <span class="s1">&#39;ham&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">],</span>
+  <span class="s1">'foo'</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.12345</span><span class="p">,</span> <span class="mf">2.98765</span><span class="p">,</span> <span class="mf">3.14159</span><span class="p">],</span>
+  <span class="s1">'bar'</span><span class="p">:</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
+  <span class="s1">'ham'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">],</span>
 <span class="p">})</span>
 <span class="n">df</span><span class="o">.</span><span class="n">ht</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 </code></pre></div>
@@ -582,12 +582,12 @@
     <span class="n">nrow</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
     <span class="n">str_cols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">ts_cols</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;count&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-        <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;start_date&#39;</span><span class="p">,</span> <span class="s1">&#39;end_date&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;start_date&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;2020-01-01&#39;</span><span class="p">,</span> <span class="s1">&#39;2023-01-01&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;end_date&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="s1">&#39;2025-01-01&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;freq&#39;</span><span class="p">:</span> <span class="s1">&#39;MS&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;random&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s1">'count'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="s1">'name'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'end_date'</span><span class="p">],</span>
+        <span class="s1">'start_date'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'2020-01-01'</span><span class="p">,</span> <span class="s1">'2023-01-01'</span><span class="p">],</span>
+        <span class="s1">'end_date'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'2023-01-01'</span><span class="p">,</span> <span class="s1">'2025-01-01'</span><span class="p">],</span>
+        <span class="s1">'freq'</span><span class="p">:</span> <span class="s1">'MS'</span><span class="p">,</span>
+        <span class="s1">'random'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">int_cols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">float_cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
@@ -609,14 +609,14 @@ Outputs:
 <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 <span class="n">df_exploded</span> <span class="o">=</span> <span class="n">explode_date_range</span><span class="p">(</span>
     <span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">,</span>
-    <span class="n">start_date_col</span><span class="o">=</span><span class="s1">&#39;start_date&#39;</span><span class="p">,</span>
-    <span class="n">end_date_col</span><span class="o">=</span><span class="s1">&#39;end_date&#39;</span><span class="p">,</span>
-    <span class="n">date_col</span><span class="o">=</span><span class="s1">&#39;ts&#39;</span><span class="p">,</span>
-    <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;30min&#39;</span><span class="p">,</span>
-    <span class="n">inclusive</span><span class="o">=</span><span class="s1">&#39;left&#39;</span><span class="p">,</span>
+    <span class="n">start_date_col</span><span class="o">=</span><span class="s1">'start_date'</span><span class="p">,</span>
+    <span class="n">end_date_col</span><span class="o">=</span><span class="s1">'end_date'</span><span class="p">,</span>
+    <span class="n">date_col</span><span class="o">=</span><span class="s1">'ts'</span><span class="p">,</span>
+    <span class="n">freq</span><span class="o">=</span><span class="s1">'30min'</span><span class="p">,</span>
+    <span class="n">inclusive</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span>
     <span class="n">drop_date_cols</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;mspu explode time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> seconds&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'mspu explode time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> seconds'</span><span class="p">)</span>
 <span class="n">df_exploded</span><span class="o">.</span><span class="n">ht</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">r</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 </code></pre></div>
 Outputs:
@@ -630,12 +630,12 @@ shape: (4415424, 5)
 </code></pre></div></p>
 <p>Now let's use <code>explode</code> from pandas:
 <div class="highlight"><pre><span></span><code><span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">df</span><span class="p">[</span><span class="s1">&#39;ts&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;30min&#39;</span><span class="p">,</span> <span class="n">inclusive</span><span class="o">=</span><span class="s1">&#39;left&#39;</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;start_date&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;end_date&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'30min'</span><span class="p">,</span> <span class="n">inclusive</span><span class="o">=</span><span class="s1">'left'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'start_date'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">'end_date'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 <span class="p">]</span>
-<span class="n">df_exploded_pandas</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;start_date&#39;</span><span class="p">,</span> <span class="s1">&#39;end_date&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="s1">&#39;ts&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;pandas explode time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t1</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> seconds&#39;</span><span class="p">)</span>
+<span class="n">df_exploded_pandas</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'end_date'</span><span class="p">])</span><span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="s1">'ts'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'pandas explode time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t1</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> seconds'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df_exploded</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">df_exploded_pandas</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
 </code></pre></div>
 Outputs:
@@ -679,7 +679,7 @@ True
     <div class="md-copyright__highlight">
       <a href="/" title="Go to Main Home Page">🏠 Back to Home</a><br>
 Copyright &copy; 2026 Sean Ma
-<br>Last updated on 24 Aug 2026
+<br>Last updated on 13 Dec 2026
     </div>
   
   
